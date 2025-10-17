@@ -1,0 +1,142 @@
+<div class="head">
+<div class="main">
+  
+  <mat-tab-group mat-stretch-tabs="false" mat-align-tabs="start" >
+    <mat-tab label="Sign-in" >
+       <mat-card appearance="outlined" class="Sign-in" >
+       <form  [formGroup]=" loginform" (ngSubmit)="onsubmit()">
+          
+           <mat-form-field appearance="outline" >
+            <mat-label>email</mat-label>
+            <input type="email" matInput placeholder="please enter your email"  formControlName="email">
+    
+            <mat-error *ngIf="AllControls.email.errors?.['email']&&submit">invalid email </mat-error>
+            <mat-error *ngIf="AllControls.email.errors?.['required']&&submit">required</mat-error>
+            
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" >
+            <mat-label>password</mat-label>
+            <input [type]="hide?'password':'text'" matInput placeholder="please enter your password" formControlName="password" >
+            <button
+            mat-icon-button
+            matSuffix
+            (click)="hide=!hide"
+            [attr.aria-label]="'Hide password'"
+            [attr.aria-pressed]="hide"
+          >
+            <mat-icon>{{hide? 'visibility_off' : 'visibility'}}</mat-icon>
+          </button>
+            <mat-error *ngIf="AllControls.password.errors?.['required']&&submit">required</mat-error>
+
+
+           
+          </mat-form-field>
+           <div class="loginlogout">
+            <button mat-flat-button>login</button>
+          </div> 
+          
+        </form>
+      </mat-card>
+      
+    </mat-tab>
+    <mat-tab label="Sign-up">
+      <mat-card appearance="outlined" class="Sign-in" >
+        <form  [formGroup]=" logoutform" (ngSubmit)="onsubmitsignup()">
+
+          <mat-form-field appearance="outline" >
+            <mat-label>firstname</mat-label>
+            <input type="text" matInput placeholder="please enter your firstname"  formControlName="firstname">
+            <mat-error *ngIf="signup.firstname.errors?.['required']&&submitsign">required</mat-error>
+            </mat-form-field>
+
+
+          <mat-form-field appearance="outline" >
+            <mat-label>lastname</mat-label>
+            <input type="text" matInput placeholder="please enter your lastname"  formControlName="lastname">
+            <mat-error *ngIf="signup.lastname.errors?.['required']&&submitsign">required</mat-error>
+          </mat-form-field>
+
+
+          <mat-form-field appearance="outline" >
+            <mat-label>age</mat-label>
+            <input type="number" matInput placeholder="please enter your age"  formControlName="age">
+            <mat-error *ngIf="signup.age.errors?.['required']&&submitsign">required</mat-error>
+          </mat-form-field>
+
+
+          <mat-radio-group aria-label="Select an option" formControlName="gender">
+            <mat-radio-button value="male">male</mat-radio-button>
+            <mat-radio-button value="female">female</mat-radio-button>
+          </mat-radio-group>
+          
+          <mat-form-field class="example-form-field">
+            <mat-label>Choose a date</mat-label>
+            <input matInput [matDatepicker]="datepicker" />
+            <mat-datepicker-toggle matIconSuffix [for]="datepicker"></mat-datepicker-toggle>
+            <mat-datepicker #datepicker>
+              <mat-datepicker-actions>
+                <button mat-button matDatepickerCancel>Cancel</button>
+                <button mat-raised-button matDatepickerApply>Apply</button>
+              </mat-datepicker-actions>
+            </mat-datepicker>
+          </mat-form-field>
+
+        
+          
+          <mat-form-field appearance="outline" >
+            <mat-label>password</mat-label>
+            <input [type]="loginhide?'password':'text'" matInput placeholder="please enter your password" formControlName="password" >
+            <button
+            mat-icon-button
+            matSuffix
+            (click)="loginhide=!loginhide"
+            [attr.aria-label]="'Hide password'"
+            [attr.aria-pressed]="loginhide"
+          >
+            <mat-icon>{{loginhide? 'visibility_off' : 'visibility'}}</mat-icon>
+          </button>
+            <mat-error *ngIf="signup.password.errors?.['required']&&submitsign">required</mat-error>
+           </mat-form-field>
+
+
+
+           <mat-form-field appearance="outline" >
+            <mat-label>confirmpassword</mat-label>
+            <input [type]="hide?'password':'text'" matInput placeholder="please enter your password" formControlName="conformpassword" >
+            <button
+            mat-icon-button
+            matSuffix
+            (click)="hide=!hide"
+            [attr.aria-label]="'Hide password'"
+            [attr.aria-pressed]="hide"
+          >
+            <mat-icon>{{hide? 'visibility_off' : 'visibility'}}</mat-icon>
+          </button>
+            <mat-error *ngIf="signup.password.errors?.['required']&&submitsign">required</mat-error>
+           </mat-form-field>
+         
+        
+          
+          <div class="loginlogout">
+            <button mat-flat-button>logout</button>
+          </div> 
+
+
+        </form>
+
+        <!-- <form  [formGroup]=" logoutform" (ngSubmit)="onsubmit()">
+          <mat-form-field appearance="outline" >
+            <mat-label>firstname</mat-label>
+            <input type="text" matInput placeholder="please enter your email"  formControlName="firtname">
+        </form> -->
+      </mat-card>
+    
+
+
+    </mat-tab>
+    
+   
+  </mat-tab-group>
+</div>
+</div>

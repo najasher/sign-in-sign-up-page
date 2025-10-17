@@ -1,0 +1,32 @@
+.main{
+    display: flex;
+    height: 400px;
+    width: 400px;
+    
+    align-items: center;
+    flex-direction: column;
+    padding: 5rem;
+   
+
+}
+.head{
+    display: flex;
+    justify-content: center;
+    
+   
+}
+.Sign-in{
+   
+     border: solid 1px rgb(45, 189, 100);
+}
+mat-form-field{
+    width: 100%;
+}
+.loginlogout{
+    text-align: center;
+    color: rgb(53, 163, 73);
+    margin: 5px;
+}
+mat-error{
+    color: rgb(170, 29, 53);
+}
